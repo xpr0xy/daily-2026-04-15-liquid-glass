@@ -67,22 +67,32 @@
       max-width: calc(100vw - 48px);
     }
     
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .panel {
-        bottom: 12px;
-        left: 12px;
-        right: 12px;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
       }
       .panel-inner {
         min-width: unset;
+        padding: 16px;
       }
       .info {
-        top: 12px;
-        left: 12px;
+        top: 8px;
+        left: 8px;
+      }
+      .info-inner {
+        padding: 12px 16px;
       }
       .mode-indicator {
-        top: 12px;
-        right: 12px;
+        top: 8px;
+        right: 8px;
+      }
+      .btn-row {
+        flex-wrap: wrap;
+      }
+      .btn {
+        min-width: calc(50% - 4px);
       }
     }
     
@@ -127,29 +137,55 @@
     
     input[type="range"] {
       width: 100%;
-      height: 4px;
+      height: 44px; /* Touch-friendly minimum */
       -webkit-appearance: none;
       appearance: none;
-      background: var(--border);
-      border-radius: 2px;
-      outline: none;
+      background: transparent;
       cursor: pointer;
+      touch-action: none;
+    }
+    
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
     }
     
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 28px;
+      height: 28px;
       background: var(--accent);
       border-radius: 50%;
       cursor: pointer;
       box-shadow: 0 0 12px var(--accent-glow);
+      margin-top: -11px; /* Center on track */
       transition: transform 0.15s ease;
     }
     
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+    }
+    
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    
+    input[type="range"]:focus {
+      outline: none;
+    }
+    
+    input[type="range"]:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
     
     .btn-row {
@@ -160,7 +196,8 @@
     
     .btn {
       flex: 1;
-      padding: 10px 16px;
+      min-height: 44px; /* Touch-friendly */
+      padding: 12px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -169,11 +206,19 @@
       font-size: 11px;
       cursor: pointer;
       transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     
-    .btn:hover {
+    .btn:hover,
+    .btn:focus {
       background: rgba(124,92,255,0.1);
       border-color: var(--accent);
+    }
+    
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     
     .btn.active {
@@ -265,6 +310,13 @@
         opacity: 0;
       }
     }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -275,7 +327,7 @@
   <div class="info">
     <div class="info-inner">
       <div class="info-title">Liquid Glass</div>
-      <div class="info-sub">Move mouse • Click to disturb</div>
+      <div class="info-sub">Touch to disturb</div>
     </div>
   </div>
   
